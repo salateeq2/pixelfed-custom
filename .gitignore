@@ -31,3 +31,16 @@
 # Exceptions - these *MUST* be last
 !/bootstrap/cache/.gitignore
 !/public/vendor/horizon/.gitignore
+storage/*
+!storage/app/.gitignore
+!storage/framework/.gitignore
+!storage/logs/.gitignore
+
+redis-data/
+docker-data/
+.
+.env
+storage/
+redis-data/
+node_modules/
+vendor/

@@ -1,7 +1,7 @@
 services:
 ## MariaDB and Redis (optional)
   db:
-    image: mysql:9
+    image: mysql:8.0
     container_name: pixelfed-db
     restart: unless-stopped
     env_file:
@@ -12,7 +12,7 @@ services:
       MYSQL_PASSWORD: ${DB_PASSWORD}
       MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
     volumes:
-      - ./mysql-9-data:/var/lib/mysql
+      - mysql-data:/var/lib/mysql
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
       interval: 10s
@@ -151,3 +151,6 @@ services:
 networks:
   pixelfed-network:
     driver: bridge
+volumes:
+  mysql-data:
+  pixelfed-storage:

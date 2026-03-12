@@ -1,0 +1,75 @@
+commad
+
+ npx cloudflared tunnel --url http://localhost:8080
+
+
+ salateeq@sulaiman:~/pixelfed$ docker exec -it pixelfed-app bash
+www-data@df83df5e5138:~/html$ php artisan passport:keys
+php artisan passport:client --personal
+php artisan passport:client --password
+
+   ERROR  Encryption keys already exist. Use the --force option to overwrite them.
+
+
+ What should we name the personal access client? [Pixelfed Personal Access Client]:
+ > Pixelfed Mobile
+
+   INFO  Personal access client created successfully.
+
+  Client ID ...................................................................................................................................... 4
+  Client secret ........................................................................................... dByEiroV6a5yikzGsQiXsRfsrvfOGiaZ4M8PFHH7
+
+ What should we name the password grant client? [Pixelfed Password Grant Client]:
+ > Pixelfed Mobile
+
+ Which user provider should this client use to retrieve users? [users]:
+  [0] users
+ >
+
+   INFO  Password grant client created successfully.
+
+  Client ID ...................................................................................................................................... 5
+  Client secret ........................................................................................... IoiFP4rNKwMHNrZGqdDeW1Wd0AEad1z2wHQJXpfG
+www-data@df83df5e5138:~/html$
+
+
+
+
+
+
+
+
+
+
+
+C:\Users\SulaimanAla\Desktop\moreace\pixelfed-rn>npx expo start --dev-client --host localhost
+npx expo start --dev-client --host localhost
+
+
+
+
+
+
+docker compose up -d
+
+npx expo start
+
+
+docker exec -it pixelfed-app bash
+
+php artisan config:clear
+php artisan cache:clear
+php artisan optimize:clear
+
+docker compose down
+docker compose up -d
+
+
+
+npx expo start --dev-client
+
+
+adb logcat --pid=$(adb shell pidof -s com.pixelfed) 2>/dev/null || adb logcat -s AndroidRuntime:E ReactNativeJS:* MMKV:* 2>/dev/null
+
+cloudflared.exe service install eyJhIjoiNzcyODQ4ZTNmYzQyZWE1Y2I2Mzg4ZWJhYzdlMTc2MDUiLCJ0IjoiZjQyZmYxNjMtOTUyNS00NjcyLTlhNjYtYWYwZTNhYzIyNDczIiwicyI6Ik5HSTNOR05rWVdVdFlXTTJaaTAwWkRWakxXRmpabVF0TURZeVlUUm1ZakkwTXpneCJ9
+
