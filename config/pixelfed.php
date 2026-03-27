@@ -56,7 +56,7 @@ return [
     | Enable/disable new local account registrations.
     |
     */
-    'open_registration' => env('OPEN_REGISTRATION', true),
+    'open_registration' => env('OPEN_REGISTRATION', false),
 
     /*
     |--------------------------------------------------------------------------

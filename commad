@@ -73,3 +73,6 @@ adb logcat --pid=$(adb shell pidof -s com.pixelfed) 2>/dev/null || adb logcat -s
 
 cloudflared.exe service install eyJhIjoiNzcyODQ4ZTNmYzQyZWE1Y2I2Mzg4ZWJhYzdlMTc2MDUiLCJ0IjoiZjQyZmYxNjMtOTUyNS00NjcyLTlhNjYtYWYwZTNhYzIyNDczIiwicyI6Ik5HSTNOR05rWVdVdFlXTTJaaTAwWkRWakxXRmpabVF0TURZeVlUUm1ZakkwTXpneCJ9
 
+
+?.M21g_&5nXU_^3V
+$env:EXPO_PUBLIC_INSTANCE_URL = "desperate-indicators-juan-samuel.trycloudflare.com"
