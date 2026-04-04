@@ -50,6 +50,9 @@ class User extends Authenticatable
         'notify_follow',
         'notify_mention',
         'notify_comment',
+        // Mobile auth additions — Phase 1
+        'role',
+        'subscription_status',
     ];
 
     /**
@@ -129,5 +132,36 @@ class User extends Authenticatable
     public function routeNotificationForExpo()
     {
         return $this->expo_token;
+    }
+
+    // ── Mobile auth helpers — Phase 1 ──────────────────────────
+
+    /**
+     * Alias so controllers can call $user->avatar() consistently
+     * rather than knowing the internal avatarUrl() method name.
+     */
+    public function avatar(): string
+    {
+        return $this->avatarUrl();
+    }
+
+    /**
+     * The user's active subscription record.
+     * Returns the most recent non-expired subscription.
+     * Used by SubscriptionController and EnsureDesignerRole (Phase 3).
+     */
+    public function activeSubscription()
+    {
+        return $this->hasOne(\App\Models\Subscription::class)
+                    ->whereNotIn('status', ['expired'])
+                    ->latest();
+    }
+
+    /**
+     * Quick boolean check used in views and policies.
+     */
+    public function isDesigner(): bool
+    {
+        return $this->role === 'designer';
     }
 }

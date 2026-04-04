@@ -1,6 +1,10 @@
 # Folders
 .git/
 storage/app/public/
+storage/app/story_archives/
+storage/app/private/
+storage/framework/cache/
+storage/logs/
 mysql-9-data/
 # Laravel
 ## local storage of media excluided from image

@@ -75,4 +75,7 @@ cloudflared.exe service install eyJhIjoiNzcyODQ4ZTNmYzQyZWE1Y2I2Mzg4ZWJhYzdlMTc2
 
 
 ?.M21g_&5nXU_^3V
-$env:EXPO_PUBLIC_INSTANCE_URL = "desperate-indicators-juan-samuel.trycloudflare.com"
+$env:EXPO_PUBLIC_INSTANCE_URL = "military-packets-reconstruction-pics.trycloudflare.com"
+
+
+  -d '{"email":"tunneltest01@example.com","password":"SecurePass123","device_name":"iOS iPhone"}' | python3 -m json.tool

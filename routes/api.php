@@ -424,3 +424,45 @@ Route::group(['prefix' => 'api'], function () use ($middleware) {
         });
     });
 });
+
+// ============================================================
+// MOBILE NATIVE AUTH ROUTES — Phase 1
+//
+// These routes are intentionally separate from the existing
+// Pixelfed/Mastodon API tree so they never conflict with future
+// upstream Pixelfed changes.
+//
+// Public: no authentication needed (login/register).
+// Protected: auth:api (Passport PAT issued by this app).
+// ============================================================
+
+Route::prefix('api/mobile')->group(function () {
+
+    // ----------------------------------------------------------
+    // Public auth endpoints — no token required
+    // ----------------------------------------------------------
+    Route::prefix('auth')->group(function () {
+        Route::post('register', 'Api\MobileAuthController@register')
+            ->middleware('throttle:10,1');
+
+        Route::post('login', 'Api\MobileAuthController@login')
+            ->middleware('throttle:10,1');
+    });
+
+    // ----------------------------------------------------------
+    // Protected auth endpoints — valid Passport token required
+    // ----------------------------------------------------------
+    Route::prefix('auth')->middleware('auth:api')->group(function () {
+        Route::get('me',          'Api\MobileAuthController@me');
+        Route::post('logout',     'Api\MobileAuthController@logout');
+        Route::post('logout-all', 'Api\MobileAuthController@logoutAll');
+    });
+
+    // ----------------------------------------------------------
+    // Designer-only endpoints stub — Phase 3 will add real routes
+    // The middleware group is wired now so Phase 3 just adds routes.
+    // ----------------------------------------------------------
+    Route::prefix('designer')->middleware(['auth:api', 'designer'])->group(function () {
+        // Phase 3: analytics, scheduling, etc.
+    });
+});
